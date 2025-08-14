@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard - JarNox Assignment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 Stock Market Dashboard</h1>
+            <p>Real-time stock data with AI predictions</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Left Panel - Company List -->
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2>Companies</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search companies...">
+                    </div>
+                </div>
+                <div class="company-list" id="companyList">
+                    <div class="loading">Loading companies...</div>
+                </div>
+            </div>
+            
+            <!-- Main Panel - Chart Area -->
+            <div class="main-panel">
+                <div class="stock-header" id="stockHeader" style="display: none;">
+                    <div class="stock-title">
+                        <h2 id="stockName">Select a company</h2>
+                        <span id="stockSymbol" class="symbol"></span>
+                    </div>
+                    <div class="stock-price">
+                        <span id="currentPrice" class="price">--</span>
+                        <span id="priceChange" class="change">--</span>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="welcome-message" id="welcomeMessage">
+                        <div class="welcome-content">
+                            <h3>Welcome to Stock Market Dashboard</h3>
+                            <p>Select a company from the left panel to view its stock data and analysis</p>
+                            <div class="features">
+                                <div class="feature">📊 Interactive Charts</div>
+                                <div class="feature">🤖 AI Price Predictions</div>
+                                <div class="feature">📈 Technical Indicators</div>
+                                <div class="feature">📱 Responsive Design</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-wrapper" id="chartWrapper" style="display: none;">
+                        <div class="chart-controls">
+                            <div class="time-periods">
+                                <button class="period-btn active" data-period="1mo">1M</button>
+                                <button class="period-btn" data-period="3mo">3M</button>
+                                <button class="period-btn" data-period="6mo">6M</button>
+                                <button class="period-btn active" data-period="1y">1Y</button>
+                                <button class="period-btn" data-period="2y">2Y</button>
+                            </div>
+                        </div>
+                        <canvas id="stockChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Stock Information Panel -->
+                <div class="info-panel" id="infoPanel" style="display: none;">
+                    <div class="info-section">
+                        <h3>Technical Indicators</h3>
+                        <div class="indicators-grid">
+                            <div class="indicator">
+                                <span class="label">52W High:</span>
+                                <span id="week52High" class="value">--</span>
+                            </div>
+                            <div class="indicator">
+                                <span class="label">52W Low:</span>
+                                <span id="week52Low" class="value">--</span>
+                            </div>
+                            <div class="indicator">
+                                <span class="label">MA 20:</span>
+                                <span id="ma20" class="value">--</span>
+                            </div>
+                            <div class="indicator">
+                                <span class="label">MA 50:</span>
+                                <span id="ma50" class="value">--</span>
+                            </div>
+                            <div class="indicator">
+                                <span class="label">Avg Volume:</span>
+                                <span id="avgVolume" class="value">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>🤖 AI Price Prediction</h3>
+                        <div class="prediction-card" id="predictionCard">
+                            <div class="prediction-price">
+                                <span class="label">Next Day Prediction:</span>
+                                <span id="predictedPrice" class="value">--</span>
+                            </div>
+                            <div class="prediction-details">
+                                <div class="confidence">
+                                    <span class="label">Confidence:</span>
+                                    <span id="confidence" class="value">--</span>
+                                </div>
+                                <div class="trend">
+                                    <span class="label">Trend:</span>
+                                    <span id="trend" class="value">--</span>
+                                </div>
+                            </div>
+                            <div class="prediction-disclaimer">
+                                <small>⚠️ This is a simple AI prediction for demonstration purposes. Not financial advice.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading stock data...</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Built for JarNox Assignment | Stock Market Dashboard with AI Predictions</p>
+    </footer>
+    
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
